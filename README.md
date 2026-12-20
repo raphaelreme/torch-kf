@@ -181,7 +181,7 @@ default `update_first=True`). For batched overrides whose first batch size equal
 the number of steps, pass an explicit time axis to distinguish it from the batch.
 
 For more complex usage, `predict`, `project` and `update` support overriding the process & measurement matrix as well and can directly be called instead.
----
+
 
 ## Examples
 
