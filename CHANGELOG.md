@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
+## [0.5.1] - 2026-12-23
+
+### Changed
+
+- Dropped support for Python 3.10.
+- Officially added support for Python 3.15.
+
+[0.5.1]: https://github.com/raphaelreme/torch-kf/compare/v0.5.0...v0.5.1
+
+
 ## [0.5.0] - 2026-11-19
 
 ### Breaking Changes
@@ -45,3 +56,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   constant over time."`), since this is a likely mistake. Give the override an
   explicit leading time axis of the right length to use it as time-varying (and
   silence the warning).
+
+[0.5.0]: https://github.com/raphaelreme/torch-kf/compare/v0.4.3...v0.5.0

@@ -87,20 +87,26 @@ noisy_data = torch.randn(1000, 100, 2, 1)
 
 # Initialize the Kalman filter model
 # Constant-velocity model (dt = 1)
-F = torch.tensor([  # Process matrix: # x_{t+1} = x_{t} + v_{t} * dt     (dt = 1)
-    [1, 0, 1, 0],
-    [0, 1, 0, 1],
-    [0, 0, 1, 0],
-    [0, 0, 0, 1],
-], dtype=torch.float32)
+F = torch.tensor(
+    [  # Process matrix: # x_{t+1} = x_{t} + v_{t} * dt     (dt = 1)
+        [1, 0, 1, 0],
+        [0, 1, 0, 1],
+        [0, 0, 1, 0],
+        [0, 0, 0, 1],
+    ],
+    dtype=torch.float32,
+)
 
 Q = torch.eye(4) * 1.5**2
 
 # Where only the position is measured, with some noise R
-H = torch.tensor([
-    [1, 0, 0, 0],
-    [0, 1, 0, 0],
-], dtype=torch.float32)
+H = torch.tensor(
+    [
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+    ],
+    dtype=torch.float32,
+)
 R = torch.eye(2) * 3.0**2
 
 kf = KalmanFilter(F, H, Q, R)
@@ -136,7 +142,6 @@ for t, measure in enumerate(generator):
 
     # Update with measure at time t
     state = kf.update(state, measure)
-
 ```
 
 > Tip: For standard motion models (constant velocity, acceleration, jerk),
